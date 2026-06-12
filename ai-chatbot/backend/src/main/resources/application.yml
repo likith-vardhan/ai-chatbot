@@ -1,0 +1,31 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ai-chatbot
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.7
+      image:
+        options:
+          model: ${OPENAI_IMAGE_MODEL:dall-e-3}
+          size: ${OPENAI_IMAGE_SIZE:1024x1024}
+          quality: ${OPENAI_IMAGE_QUALITY:standard}
+          n: 1
+
+# CORS configuration for the React frontend
+app:
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}
+
+logging:
+  level:
+    root: INFO
+    com.example.aichatbot: DEBUG
+    org.springframework.ai: INFO
